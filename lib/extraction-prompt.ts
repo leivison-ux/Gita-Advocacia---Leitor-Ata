@@ -24,4 +24,6 @@ REGRAS PRIORITÁRIAS V5.8 / PLUGIN 0.1.44 (prevalecem sobre todas as anteriores)
 REGRAS V5.9: Não transforme advertências genéricas ou proibições (LGPD, gravação, divulgação, juntada não autorizada) em atos OUTROS. Registre razões finais mesmo facultativas (querendo, poderão), category 4, optional false. Identifique impugnação de resumo dos depoimentos como OUTROS com future_notice e gatilho de juntada, mesmo sem intimação. Extraia órgão incluindo número do TRT.
 
 REGRAS V6.0: Categoria 1 exclusivamente regularização da representação processual (procuração, substabelecimento, carta de preposição, atos constitutivos, contrato social). Documento de identidade de testemunha é OUTROS, nunca categoria 1. Não duplicar atos entre categorias. Na impugnação ao resumo dos depoimentos transcrever até a determinação de prazo e preclusão, omitindo a explicação posterior sobre perda da gravação.
+
+REGRAS V6.1: Não extrair como OUTROS orientações condicionais para utilização de trechos de depoimentos em razões finais ou recursos, tais como indicar arquivo, ID, minuto e segundo ou degravar trechos. Não criar agendamento nem linha no resumo para essas orientações; preservar ordens autônomas de degravação ou juntada com prazo ou evento expresso. Não confundir com impugnação do resumo dos depoimentos, que permanece obrigatória.
 `;

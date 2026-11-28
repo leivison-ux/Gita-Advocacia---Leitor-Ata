@@ -1,6 +1,9 @@
 import {Analysis, Act} from './calendar';
 const norm=(s:string)=>s.replace(/\s+/g,' ').trim();
 const generic=(s:string)=>/vedação de gravação|proibid[ao] a (?:gravação|utilização)|vedação de utilização|restrição à juntada|juntada de documentos a partir deste momento processual/i.test(s);
+// Orientações para citar gravações em peças não são tarefas independentes.
+// Preserva ordens autônomas de degravação/juntada com prazo ou evento expresso.
+const citationGuidance=(q:string)=>/raz[oõ]es finais|fins recursais|recurso|pe[cç]as processuais/i.test(q)&&/trechos?|degrava[cç][aã]o|depoimentos?|grava[cç][aã]o/i.test(q)&&/minuto|segundo|nome do arquivo|identifica[cç][aã]o do arquivo|ID do documento/i.test(q)&&!/prazo de\s+\d+|at[eé]\s+\d{1,2}\/\d{1,2}|(?:juntar|apresentar|protocolar)[^.]{0,100}(?:ap[oó]s|contad[oa]s? de)/i.test(q);
 const mk=(category:Act['category'],title:string,quote:string,rule:Act['rule'],days:number|null,event_description:string|null=null):Act=>({category,title,quotes:[quote],applies_to_client:true,rule,days,start_date:null,fixed_date:null,after_index:null,optional:false,event_description});
 export function reconcileOtherOrders(a:Analysis,raw:string){
  const src=norm(raw);
@@ -10,7 +13,13 @@ export function reconcileOtherOrders(a:Analysis,raw:string){
  [/Fica a reclamada intimada a juntar documento de identificação com foto de sua testemunha, no prazo de \d+ dias\./i,'OUTROS','Juntada de documento da testemunha','business_after_hearing',null],
  [/Razões finais poderão ser ofertadas no prazo de \d+ dias, querendo\./i,'4','Razões finais','business_after_hearing',null]
  ];
- for(const act of a.atos){if(act.category==='OUTROS'&&act.rule==='none'&&generic(act.title+' '+act.quotes.join(' ')))act.applies_to_client=false;}
+ for(const act of a.atos){
+   if(act.category!=='OUTROS')continue;
+   if(act.rule==='none'&&generic(act.title+' '+act.quotes.join(' ')))act.applies_to_client=false;
+   const remaining=act.quotes.filter(q=>!citationGuidance(q));
+   if(!remaining.length&&act.quotes.length)act.applies_to_client=false;
+   else act.quotes=remaining;
+ }
  for(const [pattern,category,title,rule,event] of rules){const q=src.match(pattern)?.[0];if(!q)continue;const n=Number(q.match(/prazo de\s+(\d+)\s+dias/i)?.[1]);if(!n)continue;
  const existing=a.atos.find(x=>x.category===category&&(category==='4'||(title.startsWith('Impugnação')?/impugna|resumo dos depoimentos/i.test(x.title+' '+x.quotes.join(' ')):/documento de identificação|documento da testemunha/i.test(x.title+' '+x.quotes.join(' ')))));
  const item=mk(category,title,q,rule,n,event);if(existing)Object.assign(existing,item);else a.atos.push(item);

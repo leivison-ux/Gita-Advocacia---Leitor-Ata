@@ -1,4 +1,4 @@
-# Gitaí Leitor de Atas — V6.0
+# Gitaí Leitor de Atas — V6.1
 
 Atualização do projeto V5.7 para as regras de formatação do plugin 0.1.44. Preserva login, interface, upload PDF, exportação e reparo de ordem textual da V5.7.
 
@@ -14,7 +14,7 @@ Atualização do projeto V5.7 para as regras de formatação do plugin 0.1.44. P
 1. Extraia este ZIP e substitua os arquivos do repositório existente, mantendo a estrutura na raiz e sem sobrescrever segredos locais.
 2. Commit e push na branch conectada à Vercel.
 3. Mantenha as variáveis OPENAI_API_KEY, APP_ACCESS_KEY e OPENAI_MODEL na Vercel. Use modelo habilitado na sua conta.
-4. Confira /api/versao: deve retornar `6.0.0-plugin-044`.
+4. Confira /api/versao: deve retornar `6.1.0-plugin-044`.
 
 ## Testes
 Node 22: `npm install`, `npm run test:dates`, `npm run test:plugin`, `npm run build`.
@@ -32,3 +32,6 @@ Fontes para suspensões específicas: https://trt15.jus.br/legislacao/normas-ins
 
 ### V6.0 – segundo teste Eloisa
 Corrige a classificação de documento de testemunha, elimina duplicidade e limita a transcrição da impugnação ao trecho que fixa o prazo.
+
+### V6.1 – terceiro teste Eloisa
+Exclui orientações de citação de gravações em peças sem prazo autônomo, inclusive se a IA as classificar como futura intimação. Mantém impugnação do resumo, documento da testemunha, razões finais e sentença.

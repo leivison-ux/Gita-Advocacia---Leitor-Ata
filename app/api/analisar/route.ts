@@ -32,7 +32,7 @@ export async function POST(req:NextRequest){
  // Uma observação produzida pela IA sobre a ordem defeituosa do extrator
  // não se aplica depois que a posição foi reconstituída a partir do PDF.
  if(pdfOrderingRepaired&&auditoria.expanded.length){analysis.observations=analysis.observations.filter(v=>!/par[aá]grafo[^.]{0,120}falha de ordena[cç][aã]o textual/i.test(v));}if(auditoria.detected&&auditoria.added.length===0&&!analysis.atos.some(a=>a.category==='6'))return err('A perícia foi identificada, mas não foi possível validar a ordem no texto do PDF.',422);analysis.observations.push(...validationWarnings);if(auditoria.pending.length)analysis.observations.push(`Não foi possível ampliar automaticamente a transcrição dos itens ${auditoria.pending.join(', ')}; conferir PDF original.`);const report=renderReport(analysis);
- return NextResponse.json({...report,versao:'6.0.0-plugin-044',auditoriaPericia:{...auditoria,pdfOrderingRepaired},modelo:model,usage:response.usage,avisos:report.avisos},{headers:{'Cache-Control':'no-store'}});
+ return NextResponse.json({...report,versao:'6.1.0-plugin-044',auditoriaPericia:{...auditoria,pdfOrderingRepaired},modelo:model,usage:response.usage,avisos:report.avisos},{headers:{'Cache-Control':'no-store'}});
  }catch(e){const message=e instanceof Error?e.message:'Erro desconhecido';console.error('analisar:',message);
  if(/model_not_found|does not exist|access to model|unsupported model/i.test(message))return err('Modelo indisponível. Configure OPENAI_MODEL para um modelo habilitado.',422);
  if(/insufficient_quota|quota/i.test(message))return err('Sem crédito ou cota disponível na API.',429);

@@ -6,7 +6,7 @@ const MAX_PDF=12*1024*1024;
 export default function Home(){
  const [password,setPassword]=useState(''),[access,setAccess]=useState(''),[authenticated,setAuthenticated]=useState(false),[authBusy,setAuthBusy]=useState(false),[loginError,setLoginError]=useState('');
  const [files,setFiles]=useState<File[]>([]),[text,setText]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[out,setOut]=useState<Outcome|null>(null),[dragging,setDragging]=useState(false),[showPassword,setShowPassword]=useState(false),[copied,setCopied]=useState(false);
- const [liveVersion,setLiveVersion]=useState('V6.0 · Regras atualizadas');
+ const [liveVersion,setLiveVersion]=useState('V6.1 · Regras atualizadas');
  useEffect(()=>{let active=true;fetch('/api/versao',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(active&&v?.versao)setLiveVersion('V'+String(v.versao).split('-')[0]+' · Regras atualizadas');}).catch(()=>{});return()=>{active=false;}},[]);
  const inputRef=useRef<HTMLInputElement>(null);
  async function login(e:React.FormEvent){e.preventDefault();setAuthBusy(true);setLoginError('');try{const response=await fetch('/api/auth/verificar',{method:'POST',headers:{'x-app-access-key':password},cache:'no-store'});const body=await response.json();if(!response.ok)throw new Error(body.error||'Não foi possível validar a senha.');setAccess(password);setPassword('');setAuthenticated(true);}catch(e){setLoginError(e instanceof Error?e.message:'Falha de autenticação');}finally{setAuthBusy(false);}}
