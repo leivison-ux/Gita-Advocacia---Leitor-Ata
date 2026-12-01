@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');const {renderReport}=require('../.test-build/report');
+const q='Cientes as partes de que deverão comparecer para depoimento pessoal, sob pena de confissão, podendo no prazo de 5 dias apresentar rol de testemunhas, e caso não apresentem, deverão providenciar o comparecimento espontâneo das mesmas à audiência.';
+const mk=(category,title,quotes,extra={})=>({category,title,quotes,applies_to_client:true,rule:'business_after_hearing',days:5,start_date:null,fixed_date:null,after_index:null,optional:false,event_description:null,...extra});
+const reg=mk('1','Regularização processual',['Prazo de 5 dias para juntada de substabelecimento e carta de preposição.']);
+const rol=mk('OUTROS','Apresentação do rol de testemunhas',[q],{optional:true});
+const hearing=mk('AUDIENCIA','Instrução',[q],{rule:'fixed',fixed_date:'2027-02-02',hearing_time:'08:00',redesignated:true});
+const base={processo:'0001126-51.2026.5.07.0003',reclamante:'MIRLENE',posicao:'Reclamada',outras_partes:'',orgao:'TRT da 7ª Região',audiencia:'2026-11-26',resultado:'Adiada',observations:[]};
+for(const cliente of ['SODEXO','Sodexo do Brasil Comercial S.A.','FORTBRAS','CARREFOUR','WMS']){const r=renderReport({...base,cliente,atos:[reg,rol,hearing]});const isS=/sodexo/i.test(cliente);assert.equal(r.acts.length,isS?2:3);assert.ok(r.resultado.includes(q));assert.equal(r.acts.some(x=>x.title===rol.title),!isS);if(!isS)assert.equal(r.acts.find(x=>x.title===rol.title).dateFatal,'2026-12-03');}
+const doc=mk('OUTROS','Juntada de documento de identificação da testemunha',['Juntar documento de identificação com foto da testemunha no prazo de 5 dias.']);const r=renderReport({...base,cliente:'SODEXO',atos:[reg,rol,hearing,doc]});assert.equal(r.acts.length,3);assert.ok(r.acts.some(x=>x.title===doc.title));
+const other=renderReport({...base,cliente:'FORTBRAS',outras_partes:'SODEXO',atos:[reg,rol,hearing]});assert.equal(other.acts.length,3);console.log('Mirlene: exceção SODEXO, preservação de texto e demais clientes OK.');
