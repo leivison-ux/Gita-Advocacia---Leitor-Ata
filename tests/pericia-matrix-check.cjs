@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const {renderReport}=require('../.test-build/report.js');const {reconcilePericia}=require('../.test-build/pericia.js');const {computeAnalysis}=require('../.test-build/calendar.js');const {auditReports}=require('../.test-build/dual-audit.js');
+const base={processo:'TESTE',reclamante:'A',cliente:'SODEXO',posicao:'Reclamada',orgao:'TRT 2',audiencia:'2026-11-30',resultado:'',observations:[]};
+const mk=(category,title,q,event_description=null,extra={})=>({category,title,quotes:[q],event_description,rule:'none',days:null,fixed_date:null,start_date:null,after_index:null,optional:false,applies_to_client:true,...extra});
+const checks={};const test=(id,f)=>{f();checks[id]=true;console.log(id+': OK (teste sintético de regra)');};
+const run=(a)=>renderReport({...base,atos:a});
+const condition=(id,q,description)=>test(id,()=>{const a=run([mk('6','Agendamento',q,description),mk('8','Laudo',q,description)]);assert.equal(a.acts.length,2);assert.equal(a.acts[1].datePrazo,'2026-12-16');assert.equal(a.acts[1].dateFatal,null);assert(a.resultado.includes(description));});
+condition('P07','Determino a realização de perícia, cujo perito será sorteado.','a apurar após sorteio do perito');
+condition('P08','O perito deverá aceitar o encargo antes da realização da diligência.','a apurar após aceite do perito');
+test('P09',()=>{const r=run([mk('6','Perícia designada','A diligência será em 10/12/2026.',null,{rule:'fixed',fixed_date:'2026-12-10'})]);assert.equal(r.acts[0].dateFatal,'2026-12-10');});
+test('P13',()=>{const r=run([mk('6','Agendamento','Determino perícia técnica.'),mk('6','Confirmação do local','As partes deverão confirmar o local no prazo de cinco dias.',null,{rule:'business_after_hearing',days:5})]);assert.equal(r.acts.length,2);assert.equal(r.acts[1].dateFatal,'2026-12-07');});
+condition('P22','O perito será intimado para apresentar o laudo em 30 dias.','a apurar após intimação do perito');
+condition('P24','O perito apresentará o laudo após a diligência, sem prazo expresso.','a apurar após definição do prazo de entrega');
+test('P31',()=>{const a=run([mk('9','Manifestação sobre o laudo','Intimem-se as partes para manifestação em cinco dias.','a apurar após intimação para manifestação sobre o laudo',{rule:'future_notice'}),mk('9','Nova manifestação após esclarecimentos','Após os esclarecimentos, intimem-se as partes para nova manifestação em cinco dias.','a apurar após intimação dos esclarecimentos',{rule:'future_notice'})]);assert.equal(a.acts.length,2);assert(a.resultado.includes('a apurar após intimação dos esclarecimentos'));});
+test('P36',()=>{const a={...base,atos:[]};const d=reconcilePericia(a,'CAPA DO PROCESSO. PERITO: JOAO DA SILVA. ATA DE AUDIÊNCIA. Conciliação rejeitada. Encerrada a instrução.');assert.equal(d.detected,false);assert.equal(a.atos.length,0);});
+// Cobertura de cada variação: casos reais existentes + sondas sintéticas onde faltavam fixtures.
+const matrix=JSON.parse(fs.readFileSync('docs/matriz-pericial.json','utf8'));assert.equal(matrix.regras.length,38);for(const r of matrix.regras){assert(r.casos_relacionados.length||checks[r.id],r.id+' sem cobertura');for(const f of r.casos_relacionados)assert(fs.existsSync(f),f);}
+// Facultatividade e gatilhos distintos não podem ser descartados pelo renderizador.
+const q=run([mk('7','Quesitos','Faculta-se a apresentação de quesitos em cinco dias.',null,{optional:true,rule:'business_after_hearing',days:5})]);assert.equal(q.acts.length,1);assert.equal(q.acts[0].dateFatal,'2026-12-07');console.log('Matriz: 38 regras vinculadas a casos anteriores ou 8 sondas sintéticas; quesitos facultativos OK.');

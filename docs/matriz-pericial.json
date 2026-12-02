@@ -1,0 +1,409 @@
+{
+  "referencia": "plugin 0.1.50",
+  "versao": "9.3.0",
+  "nota": "38 regras mapeadas; casos relacionados e sondas sintéticas não equivalem a testes individuais exaustivos da extração por IA.",
+  "regras": [
+    {
+      "id": "P01",
+      "variacao": "Perícia técnica de insalubridade",
+      "controle": "6–9",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs",
+        "tests/josenita-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P02",
+      "variacao": "Perícia médica",
+      "controle": "6–9",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs",
+        "tests/eliane-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P03",
+      "variacao": "Perícia ergonômica",
+      "controle": "6–9",
+      "casos_relacionados": [
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P04",
+      "variacao": "Perícias técnica e médica simultâneas",
+      "controle": "6,8,9 por perito",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs",
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P05",
+      "variacao": "Um perito com múltiplos objetos",
+      "controle": "identificar objetos",
+      "casos_relacionados": [
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P06",
+      "variacao": "Perito nomeado",
+      "controle": "6",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs",
+        "tests/josenita-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P07",
+      "variacao": "Perito a sortear",
+      "controle": "6,8",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P08",
+      "variacao": "Aceitação pendente",
+      "controle": "6,8",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P09",
+      "variacao": "Data de diligência expressa",
+      "controle": "6",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P10",
+      "variacao": "Data a informar",
+      "controle": "6",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs",
+        "tests/josenita-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P11",
+      "variacao": "Comunicação da diligência em prazo",
+      "controle": "6",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P12",
+      "variacao": "Antecedência mínima",
+      "controle": "6",
+      "casos_relacionados": [
+        "tests/victoria-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P13",
+      "variacao": "Confirmação do local",
+      "controle": "6 separado",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P14",
+      "variacao": "Quesitos obrigatórios",
+      "controle": "7",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P15",
+      "variacao": "Quesitos facultativos",
+      "controle": "7",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P16",
+      "variacao": "Quesitos concomitantes à réplica",
+      "controle": "7",
+      "casos_relacionados": [
+        "tests/francineide-check.cjs",
+        "tests/josenita-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P17",
+      "variacao": "Documentos obrigatórios",
+      "controle": "7 separado",
+      "casos_relacionados": [
+        "tests/larissa-check.cjs",
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P18",
+      "variacao": "Documentos antes da diligência",
+      "controle": "7",
+      "casos_relacionados": [
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P19",
+      "variacao": "Exibição de EPI/documentos na diligência",
+      "controle": "6",
+      "casos_relacionados": [
+        "tests/francineide-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P20",
+      "variacao": "Laudo com data expressa",
+      "controle": "8",
+      "casos_relacionados": [
+        "tests/herica-check.cjs",
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P21",
+      "variacao": "Laudo após exame",
+      "controle": "8",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs",
+        "tests/marcia-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P22",
+      "variacao": "Laudo após intimação",
+      "controle": "8",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P23",
+      "variacao": "Laudo sem marco inicial",
+      "controle": "8",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs",
+        "tests/victoria-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P24",
+      "variacao": "Laudo sem prazo definido",
+      "controle": "8 acompanhamento",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P25",
+      "variacao": "Manifestação com prazo expresso",
+      "controle": "9",
+      "casos_relacionados": [
+        "tests/herica-check.cjs",
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P26",
+      "variacao": "Manifestação após futura intimação",
+      "controle": "9",
+      "casos_relacionados": [
+        "tests/larissa-check.cjs",
+        "tests/josenita-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P27",
+      "variacao": "Ausência de manifestação ou intimação futura",
+      "controle": "nota após 8; omitir 9",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P28",
+      "variacao": "Esclarecimentos condicionados à impugnação",
+      "controle": "9 separado",
+      "casos_relacionados": [
+        "tests/larissa-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P29",
+      "variacao": "Esclarecimentos em prazo subsequente",
+      "controle": "9 separado",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P30",
+      "variacao": "Ciência após esclarecimentos",
+      "controle": "9 separado",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs",
+        "tests/marcia-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P31",
+      "variacao": "Nova manifestação após esclarecimentos",
+      "controle": "9 separado",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P32",
+      "variacao": "Razões finais após esclarecimentos",
+      "controle": "4",
+      "casos_relacionados": [
+        "tests/larissa-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P33",
+      "variacao": "Audiência de encerramento para acompanhar perícia",
+      "controle": "AUDIENCIA",
+      "casos_relacionados": [
+        "tests/larissa-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P34",
+      "variacao": "Instrução a designar após perícia",
+      "controle": "AUDIENCIA",
+      "casos_relacionados": [
+        "tests/marcia-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P35",
+      "variacao": "Pedido de perícia pendente",
+      "controle": "não gerar 6–9",
+      "casos_relacionados": [
+        "tests/eduardo-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P36",
+      "variacao": "Perito apenas na capa",
+      "controle": "não gerar 6–9",
+      "casos_relacionados": [
+        "tests/pericia-matrix-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "sonda sintética de regra"
+    },
+    {
+      "id": "P37",
+      "variacao": "Nomeação, quesitos e laudo no mesmo parágrafo",
+      "controle": "6,7,8 independentes",
+      "casos_relacionados": [
+        "tests/daniel-check.cjs",
+        "tests/vicentina-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    },
+    {
+      "id": "P38",
+      "variacao": "Ordens iguais para peritos distintos",
+      "controle": "6,8,9 independentes",
+      "casos_relacionados": [
+        "tests/josenita-check.cjs",
+        "tests/eliane-check.cjs"
+      ],
+      "teste_individual_exaustivo": false,
+      "nivel_teste": "regressão de casos existentes"
+    }
+  ]
+}
