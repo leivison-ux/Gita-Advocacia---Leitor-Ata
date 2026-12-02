@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {reconcileOtherOrders}=require('../.test-build/other-orders.js');
+const {renderReport}=require('../.test-build/report.js');
+const {repairDuplicatedText}=require('../.test-build/pdf-layout.js');
+const reg='Eventual irregularidade de representação poderá ser sanada pelas partes presentes no prazo de 55 ddiiaass,, restando desde já deferida a juntada de procuração, substabelecimento, carta de preposição, contrato social, atos constitutivos, declaração de firma individual ou ata da assembleia geral, se necessário, estando as partes sujeitas às penas do Art. 76 do CPC, se for o caso. Em se tratando de parte(s) ausente(s), o(a)(s) patrono(a)(s) ora presente(s) compromete(m)-se a juntar aos autos os instrumentos de procuração.';
+const imp='A parte interessada em suscitar a irregularidade da representação processual da parte adversa deverá fazê-lo por petição, nas 48 (quarenta e oito) horas subsequentes ao término do prazo assinado para a regularização da representação, sob pena de preclusão, independente de intimação.';
+const reason='Razões finais pelas partes no prazo comum de 05 dias.';
+const judgment='Designado julgamento para o dia 11/12/2026 às 17:05 horas.';
+const notice='As partes serão intimadas da sentença via DEJT, cientes as partes da publicação em data anterior, correndo o prazo em qualquer hipótese da notificação da sentença.';
+const act=(category,title,q,rule='none',days=null)=>({category,title,quotes:[q],applies_to_client:true,rule,days,start_date:null,fixed_date:null,after_index:null,optional:false,event_description:null});
+assert.equal(repairDuplicatedText('55 ddiiaass,, 55 dias'), '5 dias, 55 dias');
+for(const variant of [0,1,2]){
+const atos=[act('4','Razões finais',reason,'business_after_hearing',5)];if(variant===0)atos.push(act('1','Regularização',reg+' '+imp,'business_after_hearing',5),act('JULGAMENTO','Sentença',notice,'future_notice'));if(variant===1)atos.push(act('1','Regularização',reg,'business_after_hearing',5),act('OUTROS','Impugnação',imp,'after_previous',2),act('AUDIENCIA','Julgamento',judgment,'fixed'));const a={processo:'1001582-05.2026.5.02.0720',reclamante:'CRISTIANE',cliente:'SODEXO',posicao:'Reclamada',outras_partes:'LATAM',orgao:'TRT da 2ª Região',audiencia:'2026-11-26',resultado:'',observations:[],atos};const raw=reg+' '+imp+'\n'+reason+'\n'+judgment+' '+notice;
+for(let i=0;i<2;i++){reconcileOtherOrders(a,raw);const r=renderReport(a);assert.equal(r.acts.length,3);const item=r.acts.find(x=>x.category==='1');assert.equal(item.datePrazo,'2026-11-27');assert.equal(item.dateFatal,'2026-12-07');assert(r.resultado.includes('no prazo de 5 dias,'));assert(!r.resultado.includes('ddiiaass'));assert(r.resultado.includes(imp));assert(r.resultado.includes(judgment+' '+notice));assert(r.avisos.some(x=>x.includes('03/12/2026')));assert.equal(r.acts.find(x=>x.category==='4').dateFatal,'2026-12-03');}}
+console.log('Cristiane: agrupamento, vencimento original, duplicação de caracteres, julgamento integral e idempotência OK');
