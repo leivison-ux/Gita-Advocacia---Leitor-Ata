@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict');const fs=require('fs');const {reconcileOtherOrders}=require('../.test-build/other-orders');const {renderReport}=require('../.test-build/report');
+const src=fs.readFileSync('tests/katia-source.txt','utf8');
+const mk=(category,title,quote)=>({category,title,quotes:[quote],applies_to_client:true,rule:'business_after_hearing',days:5,start_date:null,fixed_date:null,after_index:null,optional:false,event_description:null});
+const a={processo:'1001728-04.2026.5.02.0055',reclamante:'KATIA',cliente:'SODEXO',posicao:'Reclamada',outras_partes:'',orgao:'TRT da 2ª Região',audiencia:'2026-11-26',resultado:'Instrução encerrada',observations:[],atos:[mk('4','Razões finais','Razões finais no prazo de 5 dias.')]};
+reconcileOtherOrders(a,src);reconcileOtherOrders(a,src);const r=renderReport(a);assert.equal(r.acts.length,2);const x=r.acts.find(x=>x.category==='OUTROS');assert.equal(x.dateFatal,'2026-12-03');assert.equal(x.datePrazo,'2026-11-27');assert.match(x.quotes[0],/eventuais apontamentos poderão ser feitos no prazo de razões finais/);assert.match(r.resultado,/IMPUGNAÇÃO AO RESUMO DOS DEPOIMENTOS/);
+console.log('Katia: prazo vinculado recuperado sem duplicação.');
