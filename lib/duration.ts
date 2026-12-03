@@ -1,0 +1,8 @@
+// Reconhecimento de unidades e números por extenso sem alterar a citação original.
+const units:Record<string,number>={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,catorze:14,quatorze:14,quinze:15,dezesseis:16,dezassete:17,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,duzentas:200,trezentos:300,trezentas:300,quatrocentos:400,quatrocentas:400,quinhentos:500,quinhentas:500,seiscentos:600,seiscentas:600,setecentos:700,setecentas:700,oitocentos:800,oitocentas:800,novecentos:900,novecentas:900};
+export const fold=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const words=Object.keys(units).sort((a,b)=>b.length-a.length).join('|');
+const number=`(?:\\d{1,4}|(?:${words})(?:\\s+e\\s+(?:${words})){0,2})`;
+export type Duration={value:number;unit:'dias'|'horas'|'meses';index:number;end:number;calendar:boolean};
+function parseNumber(s:string){const t=s.trim();if(/^\d+$/.test(t))return Number(t);return t.split(/\s+e\s+/).reduce((n,w)=>n+(units[w]||0),0);}
+export function durations(s:string):Duration[]{const text=fold(s);const re=new RegExp(`\\b(${number})(?:\\s*\\(\\s*(${number})\\s*\\))?\\s+(dias?|horas?|mes(?:es)?)(?:\\s+(uteis|corridos?|corridas?))?\\b`,'g');return [...text.matchAll(re)].flatMap(m=>{const n=parseNumber(m[1]);if(n<1||n>1500||(m[2]&&parseNumber(m[2])!==n))return [];return [{value:n,unit:(m[3].startsWith('dia')?'dias':m[3].startsWith('hora')?'horas':'meses') as Duration['unit'],index:m.index!,end:m.index!+m[0].length,calendar:/^corrido/.test(m[4]||'')}];});}
